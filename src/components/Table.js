@@ -12,7 +12,7 @@ const Table = ({ selectedSemester, onSemesterChange, isAdmin }) => {
   const [grades, setGrades] = useState(Array.from({ length: INITIAL_SUBJECT_ROWS }, () => ({ subject: '', grade: '', credits: '' })));
   const [editRows, setEditRows] = useState(Array(INITIAL_SUBJECT_ROWS).fill(true)); // true means editable
   const [semesterDetails, setSemesterDetails] = useState({}); // Store details for all semesters
-  const [iterationCount, setIterationCount] = useState(''); // New state for iteration count input
+
   const [applyToAllGrade, setApplyToAllGrade] = useState('');
   const [applyToAllCredits, setApplyToAllCredits] = useState('');
   const isLoadingTableDataRef = useRef(false);
