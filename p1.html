@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SGPA & CGPA Calculator</title>
+    <style>
+        .hidden { display: none; } 
+        .saved-semester { background-color: lightgreen; }
+        .selected-semester { transform: scale(1.2); transition: all 0.3s ease; }
+        #messageBox { margin-top: 10px; color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>SGPA & CGPA Calculator</h2>
+
+    <label for="rollNumber">Enter Roll Number (e.g., 23HR1A3039):</label>
+    <input type="text" id="rollNumber" placeholder="Enter roll number" oninput="generateSemesterButtons()">
+
+    <div id="semesterButtons"></div>
+
+    <div id="tableContainer" class="hidden">
+        <table border="1">
+            <tr>
+                <th>Subject</th>
+                <th>Grade (A-F)</th>
+                <th>Credit Hours</th>
+            </tr>
+            <tbody id="tableBody">
+                <script>
+                    for (let i = 1; i <= 6; i++) {
+                        document.write(`
+                            <tr>
+                                <td><input type="text" placeholder="Subject ${i}"></td>
+                                <td><input type="text" class="grade" placeholder="Grade (e.g., A, B+)"></td>
+                                <td><input type="number" class="credits" placeholder="Credits"></td>
+                            </tr>
+                        `);
+                    }
+                </script>
+            </tbody>
+        </table>
+
+        <button onclick="calculateCGPA()">Calculate Overall CGPA</button>
+    </div>
+
+    <h3>SGPA: <span id="sgpaResult"></span></h3>
+    <h3>Percentage: <span id="percentageResult"></span>%</h3>
+
+    <h3>Stored Semester Results:</h3>
+    <ul id="storedResults"></ul>
+
+    <button onclick="showStoredResults()">Show Stored Results</button>
+
+    <div id="messageBox"></div>
+
+    <script>
+        function showMessage(message, color = "green") {
+            let msgBox = document.getElementById("messageBox");
+            msgBox.innerText = message;
+            msgBox.style.color = color;
+        }
+
+        function validateRollNumber(rollNumber) {
+            let validFormat = /^\d{2}[A-Za-z]{2}\d[A-Za-z]\d{4}$/;
+            return validFormat.test(rollNumber);
+        }
+
+        function getAllowedSemesters(rollNumber) {
+            let admissionYear = parseInt(rollNumber.substring(0, 2));
+            let currentYear = new Date().getFullYear() % 100;
+            let studyYear = currentYear - admissionYear + 1;
+            let allSemesters = ["1-1", "1-2", "2-1", "2-2", "3-1", "3-2", "4-1", "4-2"];
+
+            return allSemesters.slice(0, Math.max((studyYear - 1) * 2, 0));
+        }
+
+        function generateSemesterButtons() {
+            let rollNumber = document.getElementById("rollNumber").value.trim();
+            let semesterDiv = document.getElementById("semesterButtons");
+            semesterDiv.innerHTML = "";
+
+            if (!validateRollNumber(rollNumber)) {
+                showMessage("Invalid Roll Number Format!", "red");
+                return;
+            }
+
+            let storedSGPA = JSON.parse(localStorage.getItem("sgpaResults")) || [];
+            let validSemesters = getAllowedSemesters(rollNumber);
+
+            validSemesters.forEach(semester => {
+                let button = document.createElement("button");
+                button.innerText = semester;
+                button.onclick = function () { 
+                    retrieveStoredData(semester); 
+                    calculateSGPA(semester); 
+                    showTable();
+                    highlightButton(this);
+                };
+
+                if (storedSGPA.some(entry => entry.semester === semester)) {
+                    button.classList.add("saved-semester");
+                }
+
+                semesterDiv.appendChild(button);
+            });
+        }
+
+        function showTable() {
+            document.getElementById("tableContainer").classList.remove("hidden");
+        }
+
+        function highlightButton(button) {
+            document.querySelectorAll("#semesterButtons button").forEach(btn => btn.classList.remove("selected-semester"));
+            button.classList.add("selected-semester");
+        }
+
+        function calculateSGPA(selectedSemester) {
+            let grades = document.querySelectorAll(".grade");
+            let credits = document.querySelectorAll(".credits");
+            let totalGradePoints = 0;
+            let totalCredits = 0;
+
+            for (let i = 0; i < grades.length; i++) {
+                let grade = grades[i].value.trim();
+                let credit = parseFloat(credits[i].value) || 0;
+
+                let gradePoint = getGradePoint(grade);
+                if (gradePoint === null) {
+                    showMessage(`Invalid grade entered: ${grade}.`, "red");
+                    return;
+                }
+
+                totalGradePoints += gradePoint * credit;
+                totalCredits += credit;
+            }
+
+            let sgpa = totalCredits > 0 ? (totalGradePoints / totalCredits).toFixed(2) : "0.00";
+            let percentage = (sgpa * 10 - 7.5).toFixed(2);
+
+            document.getElementById("sgpaResult").innerText = sgpa;
+            document.getElementById("percentageResult").innerText = percentage;
+
+            let storedSGPA = JSON.parse(localStorage.getItem("sgpaResults")) || [];
+
+            let existingSemester = storedSGPA.find(entry => entry.semester === selectedSemester);
+            if (existingSemester) {
+                showMessage(`Semester ${selectedSemester} already has stored results.`, "red");
+                return;
+            }
+
+            storedSGPA.push({ semester: selectedSemester, sgpa, percentage });
+            localStorage.setItem("sgpaResults", JSON.stringify(storedSGPA));
+
+            showMessage(`Data saved for semester ${selectedSemester}!`);
+            generateSemesterButtons();
+        }
+
+        function retrieveStoredData(selectedSemester) {
+            let storedSGPA = JSON.parse(localStorage.getItem("sgpaResults")) || [];
+            let semesterData = storedSGPA.find(entry => entry.semester === selectedSemester);
+
+            if (semesterData) {
+                document.getElementById("sgpaResult").innerText = semesterData.sgpa;
+                document.getElementById("percentageResult").innerText = semesterData.percentage;
+                showMessage(`Loaded saved data for semester ${selectedSemester}!`);
+            } else {
+                showMessage(`No saved data for semester ${selectedSemester}.`, "red");
+            }
+        }
+
+        function deleteSemester(selectedSemester) {
+            let storedSGPA = JSON.parse(localStorage.getItem("sgpaResults")) || [];
+            let updatedSGPA = storedSGPA.filter(entry => entry.semester !== selectedSemester);
+
+            localStorage.setItem("sgpaResults", JSON.stringify(updatedSGPA));
+
+            showMessage(`Deleted data for semester ${selectedSemester}.`);
+            generateSemesterButtons();
+            showStoredResults();
+        }
+
+        function showStoredResults() {
+            let storedSGPA = JSON.parse(localStorage.getItem("sgpaResults")) || [];
+            let resultList = document.getElementById("storedResults");
+            resultList.innerHTML = "";
+
+            storedSGPA.forEach(entry => {
+                let listItem = document.createElement("li");
+                listItem.textContent = `Semester ${entry.semester}: SGPA = ${entry.sgpa}, Percentage = ${entry.percentage}%`;
+
+                let deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete";
+                deleteButton.onclick = function () { deleteSemester(entry.semester); };
+                listItem.appendChild(deleteButton);
+
+                resultList.appendChild(listItem);
+            });
+        }
+
+        function getGradePoint(letterGrade) {
+            const gradeScale = { "S": 10, "A": 9, "B": 8, "C": 7, "D": 6, "E": 5, "F": 4 };
+            return gradeScale[letterGrade.toUpperCase()] || null;
+        }
+    </script>
+</body>
+</html>

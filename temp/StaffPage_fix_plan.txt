@@ -1,0 +1,9 @@
+Plan for incremental edits to StaffPage.js:
+
+1. Update handleSemesterChange function to validate numeric inputs for percentage and backlogs.
+2. Change keys in students.map from index to student.rollNumber.
+3. Change keys in semesterData.map from index to sem.semester.
+
+Each change will be done using search/replace blocks targeting the exact lines to be replaced.
+
+This approach avoids full file replacement and complies with the tool's diff string requirements.

@@ -1,0 +1,113 @@
+.profile-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(9, 24, 48, 0.58);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1500;
+  padding: 16px;
+}
+
+.profile-popup-card {
+  width: min(430px, 95vw);
+  background: #ffffff;
+  border: 1px solid #dae7ff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 16px 40px rgba(15, 40, 84, 0.3);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.profile-popup-card h2 {
+  margin-top: 0;
+  margin-bottom: 14px;
+  color: #163b74;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.profile-preview-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.profile-preview-image,
+.profile-preview-fallback {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 2px solid #2b5cb0;
+}
+
+.profile-preview-image {
+  object-fit: cover;
+}
+
+.profile-preview-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #24539a;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.profile-popup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-popup-form label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #284a7e;
+}
+
+.profile-popup-input {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid #c9daf7;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #213c67;
+  box-sizing: border-box;
+}
+
+.profile-popup-input[type='file'] {
+  padding: 8px 10px;
+}
+
+.profile-popup-error {
+  color: #b92840;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.profile-popup-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.profile-popup-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-popup-btn-primary {
+  background: #1e3c72;
+  color: #ffffff;
+}
+
+.profile-popup-btn-secondary {
+  background: #e9f1ff;
+  color: #173c76;
+}

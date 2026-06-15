@@ -1,0 +1,256 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #1e3c72, #2a5298);
+  padding: 0 20px;
+  height: 60px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #f0f4f8;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  position: relative;
+  user-select: none;
+  transition: background-color 0.3s ease;
+  margin: 10px 20px;
+  border-radius: 12px;
+}
+
+.navbar-logo {
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+}
+
+.navbar-menu {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.navbar-item {
+  cursor: pointer;
+  position: relative;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  transition: color 0.3s ease;
+}
+
+.navbar-item:hover {
+  color: #ffd700;
+}
+
+.icon {
+  margin-right: 6px;
+  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropdown {
+  user-select: none;
+}
+
+.dropdown-arrow {
+  margin-left: 6px;
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #2a5298;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  margin-top: 6px;
+  min-width: 140px;
+  z-index: 1000;
+  animation: fadeInDown 0.3s ease forwards;
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.dropdown-item {
+  padding: 10px 15px;
+  color: #f0f4f8;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #1e3c72;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.notifications {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.notifications:hover {
+  color: #ffd700;
+}
+
+.notifications-badge {
+  background: #ff5c7a;
+  color: #ffffff;
+  border-radius: 999px;
+  min-width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+.notifications-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 320px;
+  max-height: 340px;
+  overflow-y: auto;
+  background: #ffffff;
+  color: #1f355f;
+  border-radius: 10px;
+  border: 1px solid #d6e3fa;
+  box-shadow: 0 10px 30px rgba(12, 35, 77, 0.2);
+  padding: 12px;
+  z-index: 1200;
+}
+
+.notifications-dropdown-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #123d7a;
+  margin-bottom: 8px;
+}
+
+.notifications-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notifications-list-item {
+  background: #f7faff;
+  border: 1px solid #dce9ff;
+  border-radius: 8px;
+  padding: 9px;
+}
+
+.notifications-item-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #153f7d;
+  margin-bottom: 3px;
+}
+
+.notifications-item-message {
+  font-size: 13px;
+  color: #2c4068;
+}
+
+.notifications-empty {
+  margin: 0;
+  font-size: 13px;
+  color: #5d7092;
+}
+
+.avatar-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #f0f4f8;
+  transition: transform 0.3s ease;
+  object-fit: cover;
+}
+
+.avatar-img:hover {
+  transform: scale(1.1);
+}
+
+.profile-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 244, 248, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.avatar-fallback {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #f0f4f8;
+  background: #2a5ba7;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.profile-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.profile-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.profile-role {
+  font-size: 11px;
+  color: #d7e5ff;
+}
+
+.admin-button {
+  margin-left: 0px;
+  font-weight: bold;
+  color: #fefeff;
+  cursor: pointer;
+}
+
+.admin-button:hover {
+  color: #ffd700;
+}
+
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
